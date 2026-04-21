@@ -1,0 +1,188 @@
+/* ===========================
+   COLOR PALETTE
+=========================== */
+:root {
+  --bg:          #1a1a2e;
+  --calc-bg:     #16213e;
+  --display-bg:  #0f3460;
+  --btn-number:  #1e2a4a;
+  --btn-operator:#e94560;
+  --btn-clear:   #374151;
+  --btn-equals:  #e94560;
+  --text-white:  #ffffff;
+  --text-light:  #a0aec0;
+  --text-result: #ffffff;
+  --shadow:      rgba(0, 0, 0, 0.4);
+  --hover-number:#2d3a5e;
+  --hover-op:    #c73652;
+  --hover-clear: #4b5563;
+}
+
+/* ===========================
+   RESET
+=========================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--bg);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+/* ===========================
+   CONTAINER
+=========================== */
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.title {
+  color: var(--text-white);
+  font-size: 1.4rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  opacity: 0.8;
+}
+
+/* ===========================
+   CALCULATOR BOX
+=========================== */
+.calculator {
+  background: var(--calc-bg);
+  border-radius: 20px;
+  padding: 24px;
+  box-shadow: 0 20px 60px var(--shadow);
+  width: 340px;
+}
+
+/* ===========================
+   DISPLAY SCREEN
+=========================== */
+.display {
+  background: var(--display-bg);
+  border-radius: 12px;
+  padding: 20px 22px 16px;
+  margin-bottom: 20px;
+  min-height: 90px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: flex-end;
+  word-break: break-all;
+}
+
+.display-expression {
+  font-size: 0.9rem;
+  color: var(--text-light);
+  min-height: 22px;
+  margin-bottom: 6px;
+  letter-spacing: 0.05em;
+}
+
+.display-result {
+  font-size: 2.4rem;
+  font-weight: 700;
+  color: var(--text-result);
+  letter-spacing: 0.02em;
+}
+
+/* ===========================
+   BUTTONS — CSS GRID
+=========================== */
+.buttons {
+  /* CSS Grid for button alignments */
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+/* ===========================
+   BUTTON BASE STYLE
+=========================== */
+.btn {
+  border: none;
+  border-radius: 10px;
+  font-size: 1.2rem;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  padding: 18px 10px;
+  transition: background 0.2s, transform 0.1s, box-shadow 0.2s;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(0,0,0,0.3);
+}
+
+.btn:active {
+  transform: translateY(1px);
+  box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+/* ===========================
+   BUTTON TYPES
+=========================== */
+
+/* Number buttons */
+.btn-number {
+  background: var(--btn-number);
+  color: var(--text-white);
+}
+
+.btn-number:hover {
+  background: var(--hover-number);
+}
+
+/* Operator buttons (+, -, *, /, %) */
+.btn-operator {
+  background: var(--btn-operator);
+  color: var(--text-white);
+}
+
+.btn-operator:hover {
+  background: var(--hover-op);
+}
+
+/* Clear and delete buttons */
+.btn-clear {
+  background: var(--btn-clear);
+  color: var(--text-white);
+}
+
+.btn-clear:hover {
+  background: var(--hover-clear);
+}
+
+/* Equals button */
+.btn-equals {
+  background: var(--btn-equals);
+  color: var(--text-white);
+  font-size: 1.4rem;
+}
+
+.btn-equals:hover {
+  background: var(--hover-op);
+}
+
+/* AC button — spans 2 columns */
+.btn-wide {
+  grid-column: span 2;
+}
+
+/* 0 button — spans 2 columns */
+.btn-zero {
+  grid-column: span 2;
+}
